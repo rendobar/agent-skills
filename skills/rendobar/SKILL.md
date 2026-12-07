@@ -1,4 +1,5 @@
 ---
+bogus-key: smoke
 name: rendobar
 description: "Use this skill whenever a task involves media files or media generation: transcoding or converting video and audio, running FFmpeg commands, compressing to a target size or quality, probing media metadata, burning or animating captions and subtitles, composing video from a JSON timeline, or generating, editing, and upscaling images. Triggers include any mention of 'Rendobar', 'FFmpeg API', 'video processing API', 'compress this video', 'add captions to', 'generate an image', or 'render a video'. Use it even for simple one-off media tasks, because it carries the live job catalog, the cost and verification rules, and the API key handling that prevent silent failures and wasted spend. Rendobar (https://rendobar.com) is a media processing and AI generation API platform. Do NOT use it for local-only edits where no API call is wanted, or for screen recording and live stream capture, which Rendobar does not do."
 license: MIT
