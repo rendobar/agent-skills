@@ -2,7 +2,7 @@
   "mcpServers": {
     "rendobar": {
       "type": "http",
-      "url": "https://api.rendobar.com/mcp"
+      "url": "https://api.rendobar.com/mcp?toolsets=all"
     }
   }
 }

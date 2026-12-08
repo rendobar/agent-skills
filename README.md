@@ -51,7 +51,7 @@ shows the connector's sign-in state.
 | `skills/rendobar-mcp/SKILL.md` | Running jobs through the MCP connector: the tool loop, file uploads, results, cost, compose, failed jobs |
 | `skills/rendobar-mcp/references/ffmpeg.md` | FFmpeg job patterns: inputs, chaining, concat, submit rules |
 | `skills/rendobar-mcp/references/account.md` | Opt-in account tools: storage, webhooks, API keys, team, workspace, usage, billing |
-| `.mcp.json` | The hosted MCP connector, `https://api.rendobar.com/mcp` |
+| `.mcp.json` | The hosted MCP connector with every toolset, `https://api.rendobar.com/mcp?toolsets=all` |
 | `skill-evals/<skill>/evals.json` | The scenarios each skill has to pass |
 
 ## Design
