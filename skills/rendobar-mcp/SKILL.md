@@ -42,7 +42,8 @@ earlier jobs. `cancel_job` stops one the user no longer wants.
 that is still `waiting`, `dispatched` or `running` after a wait is normal. Call
 `get_job` again.
 
-Pass an `idempotencyKey` on every `submit_job`, unique per operation. If you
+Pass an `idempotencyKey` on every `submit_job`: a new random key per
+operation, such as `trim-<uuid>`. A fixed or reused key hands back an old job. If you
 retry a submit after a timeout or a dropped connection, send the same payload
 with the same key and Rendobar returns the first job instead of billing a
 second. A changed payload needs a new key.

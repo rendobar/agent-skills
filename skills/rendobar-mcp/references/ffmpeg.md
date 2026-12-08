@@ -2,7 +2,8 @@
 
 `submit_job` with `type: "ffmpeg"` runs your command in an empty job folder
 that holds only the inputs. Read `list_job_types { type: "ffmpeg" }` for the
-current parameters (`timeout`, `compute`, `gpu`).
+current parameters (`timeout`, `compute`, `gpu`). Replace `<uuid>` in each
+`idempotencyKey` below with a new random value per operation.
 
 ## Rules the server checks at submit
 
@@ -25,7 +26,7 @@ URL straight in the command, no `inputs` needed:
   "type": "ffmpeg",
   "inputs": {},
   "params": { "command": "-i https://cdn.rendobar.com/assets/examples/sample.mp4 -t 3 -c copy output.mp4" },
-  "idempotencyKey": "trim-sample-3s"
+  "idempotencyKey": "trim-<uuid>"
 }
 ```
 
@@ -39,7 +40,8 @@ name reads better in the command:
     "clip.mp4": "https://cdn.rendobar.com/assets/examples/sample.mp4",
     "logo.png": "asset://<asset_id>"
   },
-  "params": { "command": "-i clip.mp4 -i logo.png -filter_complex overlay=10:10 output.mp4" }
+  "params": { "command": "-i clip.mp4 -i logo.png -filter_complex overlay=10:10 output.mp4" },
+  "idempotencyKey": "overlay-<uuid>"
 }
 ```
 
@@ -49,7 +51,8 @@ Chain from an earlier `ffmpeg` job without downloading its output:
 {
   "type": "ffmpeg",
   "inputs": { "prev.mp4": { "job": "job_abc123" } },
-  "params": { "command": "-i prev.mp4 -vf scale=1280:-2 output.mp4" }
+  "params": { "command": "-i prev.mp4 -vf scale=1280:-2 output.mp4" },
+  "idempotencyKey": "scale-<uuid>"
 }
 ```
 
@@ -66,7 +69,8 @@ Join clips with a concat list passed as inline text:
     "a.mp4": "https://cdn.rendobar.com/assets/examples/sample.mp4",
     "b.mp4": "https://cdn.rendobar.com/assets/examples/sample.mp4"
   },
-  "params": { "command": "-f concat -safe 0 -i list.txt -c copy output.mp4" }
+  "params": { "command": "-f concat -safe 0 -i list.txt -c copy output.mp4" },
+  "idempotencyKey": "concat-<uuid>"
 }
 ```
 
