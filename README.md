@@ -25,7 +25,8 @@ rather than only write code that calls the API. You sign in to Rendobar through
 OAuth when you connect it (`/mcp` in Claude Code). The plugin holds no API key.
 
 On claude.ai, zip this folder and upload it under your plugins, then connect
-the Rendobar connector from the plugin's page.
+the Rendobar connector from the plugin's page, as
+[Plugin structure and testing](https://claude.com/docs/plugins/build) describes.
 
 To try a local checkout in Claude Code:
 
