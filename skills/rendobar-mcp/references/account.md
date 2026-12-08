@@ -6,6 +6,9 @@ names the toolset, for example
 the Admin or Owner role. A member without it gets an error that says so: tell
 the user who can do it instead.
 
+Everything here is rolling out except `list_storage`, `create_api_key`,
+`list_api_keys` and `revoke_api_key`. Skip a tool your list does not have.
+
 The rules in SKILL.md apply here too: money needs the user's yes, secrets show
 once, bucket keys go in the browser, and permanent actions wait for the user to
 ask.
@@ -25,7 +28,8 @@ ask.
 
 Deliveries failing? Run `test_storage`, then `get_storage`. A denied write
 means the keys need replacing with `rotate_storage_keys`. After the fix,
-`retry_job_deliveries { jobId }` sends a job's failed deliveries again.
+`retry_job_deliveries { jobId }` (`insights` toolset) sends a job's failed
+deliveries again.
 
 ## Webhooks (`webhooks`)
 

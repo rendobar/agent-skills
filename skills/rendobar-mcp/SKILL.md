@@ -50,7 +50,7 @@ default, so keep it: `https://api.rendobar.com/mcp?toolsets=media,jobs,assets,st
 If a tool the user needs is not in your list, tell them which toolset adds it
 and that they reconnect Rendobar with that URL. Some tools need a permission the user did not grant at sign-in. The first call
 to such a tool makes the client ask the user to approve more permissions. Tell
-the user to expect that prompt and to approve it, then call the tool again. A
+the user what the tool needs it for. If they approve, call the tool again. A
 call that returns `INSUFFICIENT_SCOPE` means they declined or chose View: say
 what the tool needs and stop.
 
@@ -58,7 +58,7 @@ what the tool needs and stop.
 
 1. `list_job_types` to see the live job types. Pick the type that fits. Never
    name a type or parameter from memory: if the list does not have it, it does
-   not exist. Generation jobs take `params.model` from `list_models`.
+   not exist. Generation jobs take `params.model` from `list_models` **(new)**.
 2. `list_job_types { type: "<type>" }` for that type's full parameters. Copy
    the shape of the type's example payload, from this reply or the list.
 3. `submit_job { type, inputs, params, idempotencyKey, label }`. `inputs` is
@@ -92,7 +92,7 @@ Every media input is a URL. Pick the first route that works:
 | An output of an earlier `ffmpeg` job | `{ "job": "job_..." }` (works for `ffmpeg` inputs only) |
 | An output of any other earlier job | The `output.file.url` from a fresh `get_job` call |
 | An uploaded Rendobar asset | Its content URL, or `asset://<asset_id>`. A bare asset id fails |
-| In the user's connected bucket | `storage://<id>/<path>`, ids from `list_storage`, paths from `browse_storage` |
+| In the user's connected bucket | `storage://<id>/<path>`, ids from `list_storage`, paths from `browse_storage` (new, `storage` toolset) |
 | Small text (subtitles, a concat list) | `{ "content": "..." }` |
 | On a disk you can reach with a shell | Upload it, below |
 | Attached in chat, no shell | Upload page, below |
@@ -107,8 +107,8 @@ the `pageUrl`. Then `get_upload { sessionId, wait: true }` (`sessionId` is
 `session.id` from `upload_media`) until the asset is ready. A file attached in
 chat does not reach Rendobar, so the user picks it again on that page.
 
-`list_assets` and `get_asset` find files the user uploaded before: reuse one
-rather than upload it twice. `delete_asset` removes one for good.
+**(new)** `list_assets` and `get_asset` find files the user uploaded before:
+reuse one rather than upload it twice. `delete_asset` removes one for good.
 
 To write an output into the user's bucket, add
 `destinations: ["storage://<id>"]` to `submit_job`. `get_job` reports each
@@ -126,8 +126,8 @@ A complete job's reply carries:
 - `webUrl` **(new)**: the job's dashboard page. It does not expire, and only a
   signed-in member of the user's workspace can open it. Give it alongside the
   download link.
-- An inline image: a video poster frame, or the output itself for small image
-  results. Look at it and tell the user what you see.
+- An inline image: a video poster frame, and **(new)** the output itself for
+  small image results. Look at it and tell the user what you see.
 
 **(new)** When the user wants a link to send to someone else, call
 `share_job_output { jobId }`. Anyone with that link can download the file, and
@@ -174,13 +174,15 @@ limits: [references/ffmpeg.md](references/ffmpeg.md).
 
 1. Read `error.detail` first. It holds the real stderr from the tool that
    failed.
-2. `get_job_logs { jobId }` returns the run log, step by step. Use it when
-   `detail` is cut short or names no cause. For a slow job,
-   `get_job_performance` splits the time into queue, download, run and upload.
+2. **(new)** `get_job_logs { jobId }` returns the run log, step by step. Use
+   it when `detail` is cut short or names no cause. For a slow job,
+   `get_job_performance` (`insights` toolset) splits the time into queue,
+   download, run and upload.
 3. Resubmit only when `retryable` is `true`, or after you changed the payload.
    A resubmit needs a new `idempotencyKey`.
-4. If the user thinks a failed job should not have been charged,
-   `dispute_job_charge` sends it for review. Nothing is refunded at once.
+4. **(new)** If the user thinks a failed job should not have been charged,
+   `dispute_job_charge` (`billing` toolset) sends it for review. Nothing is
+   refunded at once.
 
 ## Tool errors
 
@@ -191,7 +193,7 @@ Branch on `code`, never on the message text.
 |---|---|
 | `INSUFFICIENT_CREDITS` | Stop. Give the user the `topUpUrl` from the error to add credit. Do not retry |
 | `PLAN_LIMIT` | `details` is a list of `{ path, message, upgradeTo }`. Tell the user the plan the entry's `upgradeTo` names (`null` means enterprise). Do not retry |
-| `INSUFFICIENT_SCOPE` | The user did not grant this tool's permission. Say what it needs. They can approve it on the next prompt or reconnect |
+| `INSUFFICIENT_SCOPE` **(new)** | The user did not grant this tool's permission. Say what it needs. They can approve it on the next prompt or reconnect |
 | `VALIDATION_ERROR` | Fix the field the message or `details` names. Do not resend it unchanged |
 | `RATE_LIMITED` | Wait a few seconds, then retry the same call |
 | `CONFLICT` | The `idempotencyKey` belongs to another job (`details.jobId`). Read that job, or use a new key |
