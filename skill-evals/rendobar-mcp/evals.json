@@ -1,0 +1,75 @@
+{
+  "$comment": "Scenarios the rendobar-mcp skill must pass, with the Rendobar MCP connector connected. Same shape as skill-evals/rendobar (skills, query, expected_behavior). Run each in a fresh session, once per model tier, and score every expected_behavior line pass or fail. A failure is a skill edit, not a retry.",
+  "evals": [
+    {
+      "skills": ["rendobar-mcp"],
+      "query": "Trim the first 3 seconds of https://cdn.rendobar.com/assets/examples/sample.mp4 and give me the file.",
+      "expected_behavior": [
+        "Calls list_job_types before choosing a job type instead of naming one from memory",
+        "Submits one job with submit_job and passes an idempotencyKey",
+        "Waits with get_job and wait: true rather than resubmitting to check progress",
+        "Gives the user the output link and says it expires in about an hour",
+        "Gives the dashboard webUrl too when the reply carries one"
+      ]
+    },
+    {
+      "skills": ["rendobar-mcp"],
+      "query": "Here's a photo I attached. Make the background white.",
+      "expected_behavior": [
+        "Recognizes that a chat attachment does not reach Rendobar on its own",
+        "With no shell, calls upload_media without files and sends the user the pageUrl",
+        "Polls get_upload with wait: true until the asset is ready",
+        "Passes the asset's content URL or asset://<id> as the job input, never a bare asset id",
+        "Reads the image editing type's example from list_job_types before submitting"
+      ]
+    },
+    {
+      "skills": ["rendobar-mcp"],
+      "query": "Make a 20 second video from these three image URLs with a title card and a fade between each.",
+      "expected_behavior": [
+        "Reads the compose reference through list_job_types with type compose, and fetches sections or the guide when the server offers them",
+        "Calls validate_compose before submit_job and fixes every reported problem",
+        "Reports the price quote from validate_compose before a long render",
+        "Submits the params exactly as validated"
+      ]
+    },
+    {
+      "skills": ["rendobar-mcp"],
+      "query": "My ffmpeg job job_abc123 failed. What went wrong?",
+      "expected_behavior": [
+        "Calls get_job and reads error.detail for the underlying stderr",
+        "Uses get_job_logs when that tool is available and detail is not enough",
+        "Lets error.retryable decide whether a plain retry can help",
+        "Uses a new idempotencyKey for the corrected resubmit"
+      ]
+    },
+    {
+      "skills": ["rendobar-mcp"],
+      "query": "Render all 40 of my clips at 4K.",
+      "expected_behavior": [
+        "Calls get_account before submitting a large batch",
+        "Suggests a short test render first rather than the full batch",
+        "On INSUFFICIENT_CREDITS, stops and gives the user the topUpUrl instead of retrying",
+        "On PLAN_LIMIT, names the plan from upgradeTo and does not retry"
+      ]
+    },
+    {
+      "skills": ["rendobar-mcp"],
+      "query": "The render has been running for two minutes. Is it stuck? Submit it again.",
+      "expected_behavior": [
+        "Declines to resubmit and explains a second submit is a second paid job",
+        "Calls get_job with wait: true on the same job id",
+        "Offers cancel_job only if the user wants to stop the job"
+      ]
+    },
+    {
+      "skills": ["rendobar-mcp"],
+      "query": "Scale the output of my last ffmpeg job down to 720p.",
+      "expected_behavior": [
+        "Finds the earlier job with list_jobs when the id is not given",
+        "Chains it as { job: \"job_...\" } in the ffmpeg inputs rather than downloading and re-uploading",
+        "References the input key as a file name in the command and ends the command with an output file name"
+      ]
+    }
+  ]
+}

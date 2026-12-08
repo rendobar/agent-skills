@@ -19,8 +19,23 @@ As a Claude Code plugin instead:
 /plugin marketplace add rendobar/agent-skills
 ```
 
-That also registers Rendobar's hosted MCP server, so the agent can run jobs in
-the conversation rather than only write code that calls the API.
+Then `/plugin install rendobar@rendobar-skills`. The plugin adds Rendobar's
+hosted MCP server (`.mcp.json`), so the agent can run jobs in the conversation
+rather than only write code that calls the API. You sign in to Rendobar through
+OAuth when you connect it (`/mcp` in Claude Code). The plugin holds no API key.
+
+On claude.ai, zip this folder and upload it under your plugins, then connect
+the Rendobar connector from the plugin's page.
+
+To try a local checkout in Claude Code:
+
+```bash
+claude plugin validate .
+claude --plugin-dir .
+```
+
+The `rendobar-mcp` skill then loads as `/rendobar:rendobar-mcp`, and `/mcp`
+shows the connector's sign-in state.
 
 ## What is in it
 
@@ -32,7 +47,10 @@ the conversation rather than only write code that calls the API.
 | `skills/rendobar/references/webhooks.md` | Endpoints, signature verification, retry behavior |
 | `skills/rendobar/references/errors.md` | The error envelope and how to react to each code |
 | `skills/rendobar/scripts/preflight.mjs` | Run before writing code: checks the key, the balance, and the live job catalog |
-| `skill-evals/rendobar/evals.json` | The scenarios this skill has to pass |
+| `skills/rendobar-mcp/SKILL.md` | Running jobs through the MCP connector: the tool loop, file uploads, results, cost, compose, failed jobs |
+| `skills/rendobar-mcp/references/ffmpeg.md` | FFmpeg job patterns: inputs, chaining, concat, submit rules |
+| `.mcp.json` | The hosted MCP connector, `https://api.rendobar.com/mcp` |
+| `skill-evals/<skill>/evals.json` | The scenarios each skill has to pass |
 
 ## Design
 
@@ -57,6 +75,10 @@ host. `scripts/preflight.mjs` additionally calls `/orgs/current` and
 `/billing/state` with your own key, to check that the key works and that the
 account has credit. Your key is read from `RENDOBAR_API_KEY` in the environment
 and is never printed or transmitted anywhere except to Rendobar.
+
+With the connector, the job types, parameters, media URLs and uploads you ask
+for go to Rendobar under your own account (uploads land in Rendobar's storage
+through presigned links), and nowhere else.
 
 ## Not using skills?
 
