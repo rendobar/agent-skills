@@ -72,7 +72,8 @@ asset's content URL as the job input.
 
 **Upload without a shell.** Call `upload_media` with no files. Send the user
 the `pageUrl` and ask them to upload there. Then call
-`get_upload { sessionId, wait: true }` until the asset is ready, and use its
+`get_upload { sessionId, wait: true }`, with `sessionId` from `session.id` in
+the `upload_media` result, until the asset is ready, and use its
 content URL. A file attached in chat does not reach Rendobar by itself, so the
 user picks it again on that page.
 
