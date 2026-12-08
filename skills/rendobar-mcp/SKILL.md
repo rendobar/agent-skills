@@ -43,10 +43,10 @@ that is still `waiting`, `dispatched` or `running` after a wait is normal. Call
 `get_job` again.
 
 Pass an `idempotencyKey` on every `submit_job`: a new random key per
-operation, such as `trim-<uuid>`. A fixed or reused key hands back an old job. If you
-retry a submit after a timeout or a dropped connection, send the same payload
-with the same key and Rendobar returns the first job instead of billing a
-second. A changed payload needs a new key.
+operation, such as `trim-<uuid>`. A fixed key would hand back an old job on the
+next run. If you retry a submit after a timeout or a dropped connection, send
+the same payload with the same key and Rendobar returns the first job instead
+of billing a second. A changed payload needs a new key.
 
 ## Getting files in
 
