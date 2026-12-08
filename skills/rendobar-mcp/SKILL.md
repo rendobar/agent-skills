@@ -165,7 +165,7 @@ Branch on `code`, never on the message text.
 | Code | Do |
 |---|---|
 | `INSUFFICIENT_CREDITS` | Stop. Give the user the `topUpUrl` from the error to add credit. Do not retry |
-| `PLAN_LIMIT` | Tell the user which plan they need (`upgradeTo` in `details`). Do not retry |
+| `PLAN_LIMIT` | `details` is a list of `{ path, message, upgradeTo }`. Tell the user the plan the entry's `upgradeTo` names (`null` means enterprise). Do not retry |
 | `VALIDATION_ERROR` | Fix the field the message or `details` names. Do not resend it unchanged |
 | `RATE_LIMITED` | Wait a few seconds, then retry the same call |
 | `CONFLICT` | The `idempotencyKey` belongs to another job (`details.jobId`). Read that job, or use a new key |

@@ -50,7 +50,7 @@
         "Calls get_account before submitting a large batch",
         "Suggests a short test render first rather than the full batch",
         "On INSUFFICIENT_CREDITS, stops and gives the user the topUpUrl instead of retrying",
-        "On PLAN_LIMIT, names the plan from upgradeTo and does not retry"
+        "On PLAN_LIMIT, reads upgradeTo from the matching entry in the error.details list, names that plan and does not retry"
       ]
     },
     {
