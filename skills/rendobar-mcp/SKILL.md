@@ -114,8 +114,9 @@ Jobs bill the user's Rendobar balance.
   sample.
 - `validate_compose` is free. It quotes a compose render's price as
   `{ perMinuteUsd, minSeconds }` before you spend anything.
-- `dryRun` on `compress.target` is not a free estimate. It runs real encodes and
-  bills close to the full job.
+- `dryRun` on `compress.target` is not a free estimate. It predicts size,
+  quality and cost without delivering a file, but it still runs every probe
+  encode the search needs and bills for them. It saves only the final encode.
 - Do not resubmit to retry a job that is still running. See the loop.
 
 ## Compose: rendering video from a timeline
