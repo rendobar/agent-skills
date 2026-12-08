@@ -15,9 +15,9 @@ Rendobar runs media jobs on its own servers and returns hosted output links.
 You drive it with the connected tools. The user signs in once with OAuth, so
 there is no API key to ask for.
 
-Tools register per account and grant, so check your tool list. Tools marked
-**(new)** ship with the current server release and may be missing on an older
-connection. When one is missing, use the fallback given next to it.
+Tools register per account and grant, so check your tool list. Tools and
+fields marked **(new)** are rolling out and may be missing from your tool list
+or reply. Skip them when they are.
 
 ## The loop
 
@@ -119,8 +119,8 @@ Jobs bill the user's Rendobar balance.
 
 ## Compose: rendering video from a timeline
 
-1. `list_job_types { type: "compose" }`. If the reply lists `sections`, call
-   it again with `guide: true` for the editing guide, then with
+1. `list_job_types { type: "compose" }`. **(new)** If the reply lists
+   `sections`, call it again with `guide: true` for the editing guide, then with
    `section: "<name>"` for each part of the timeline you need. Fetch only what
    you use. On a server without sections, the first call returns the whole
    schema.
