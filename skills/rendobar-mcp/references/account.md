@@ -6,9 +6,6 @@ names the toolset, for example
 the Admin or Owner role. A member without it gets an error that says so: tell
 the user who can do it instead.
 
-Everything here is rolling out except `list_storage`, `create_api_key`,
-`list_api_keys` and `revoke_api_key`. Skip a tool your list does not have.
-
 The rules in SKILL.md apply here too: money needs the user's yes, secrets show
 once, bucket keys go in the browser, and permanent actions wait for the user to
 ask.
@@ -23,6 +20,8 @@ ask.
 | `connect_storage` | Get a dashboard link with the connect form filled in. The user types the keys there. Afterwards call `list_storage` and look for an id not in `knownIds` |
 | `test_storage` | Write, read and delete a marker file to check the keys |
 | `update_storage` | Change the public URL, output path template, conflict rule or default destination |
+| `look_up_bucket` | Check whether an S3 bucket name is taken, and in which region, before the user has keys for it. Use before `connect_storage` to prefill the region or catch a bad name. It cannot tell whether the bucket is the user's |
+| `list_account_buckets` | List the bucket names (up to 200, with the total) that an existing S3 or R2 connection can see. Use before `connect_storage` when the user adds another bucket from the same account. An empty list is normal. `provider` is `s3` or `r2`, default `s3` |
 | `rotate_storage_keys` | Get the dashboard link where the user replaces expired or revoked keys |
 | `delete_storage` | Forget a bucket. The bucket and its files stay. Only on request |
 
@@ -46,6 +45,8 @@ the receiver answers 2xx.
 | `retry_webhook_delivery` | Send one failed delivery again after the receiver is fixed |
 | `test_webhook` | Send one signed test event now |
 | `rotate_webhook_secret` | Replace a leaked secret. The old one keeps working for 24 hours |
+| `get_callback_secret` | Read the workspace secret that verifies signed per-job callbacks (jobs submitted with `callback.verify`). The first read creates it, and every later read returns the same one until it is rotated. The reply carries it in plaintext: hand it to the user, never put it in a job, label or file |
+| `rotate_callback_secret` | Replace the callback secret. The old one stops working at once, with no overlap, so the receiver must switch right away. Use when it may have leaked, and only on request. For one endpoint's secret use `rotate_webhook_secret` |
 | `delete_webhook` | Delete the endpoint and its history. Only on request. `update_webhook { active: false }` pauses instead |
 
 Events: `job.created`, `job.started`, `job.completed`, `job.failed`,
@@ -53,7 +54,7 @@ Events: `job.created`, `job.started`, `job.completed`, `job.failed`,
 `job.deliveries_settled`, `balance.low`, `balance.depleted`,
 `service.status_changed`.
 
-## API keys (`core` and `keys`)
+## API keys (`keys`)
 
 `create_api_key` makes a key for the SDK, CLI or REST API, 90-day expiry by
 default. The value shows once. `list_api_keys` never shows values.
@@ -104,3 +105,24 @@ Other changes, only when the user asked: `cancel_subscription` (ends at the
 period's end, no refund), `resume_subscription`, `update_billing_details`
 (name, address, tax ID on new invoices). `open_billing_portal` returns a
 short-lived link where the user manages cards and invoices themselves.
+
+`cancel_scheduled_plan_change` cancels a change that waits for the end of the
+paid period, such as a move to a cheaper plan or to monthly billing, so the
+plan renews as it is. Nothing is charged. `get_billing` shows a waiting change
+as `subscription.scheduledChange`.
+
+Payment methods. Ids come from `get_billing` `paymentMethods`.
+
+| Tool | Use it to |
+|---|---|
+| `add_payment_method` | Get the dashboard Billing page link where the user adds a card. Card details are typed there, never in the chat |
+| `set_default_payment_method { paymentMethodId }` | Pay the plan, renewals, credit and automatic recharges with another saved method. If a renewal is unpaid, the new default is charged for it at once, so the user is asked in the chat first. A client that cannot ask gets a `url` and nothing changes. Do not blindly retry a failed call: run `get_billing` first |
+| `set_backup_payment_method { paymentMethodId }` | Name the method tried once when the default is refused on a renewal or an automatic recharge. Nothing is charged. The default cannot be the backup |
+| `remove_payment_method { paymentMethodId }` | Delete a saved method. It cannot be undone and the only method of a plan that still renews is refused. Removing the default makes the newest remaining method the default. Only on request |
+| `set_auto_recharge { enabled, thresholdUsd, amountUsd, monthlyLimitUsd }` | Turn automatic recharge on or off |
+
+Automatic recharge charges the default method each time the balance falls below
+`thresholdUsd`, with no further confirmation, up to `monthlyLimitUsd` a month.
+Turning it on needs all three amounts, `amountUsd` of at least $25, and the
+user's yes in the chat. A client that cannot ask gets a `url` and nothing
+changes. Turning it off takes effect at once.
