@@ -83,7 +83,7 @@ POST signed with the same HMAC scheme as webhooks.
 ### 3. Poll or wait (scripts and CLIs)
 
 ```ts
-const done = await client.jobs.wait(job.id); // polls with backoff, 5 min default timeout
+const done = await client.jobs.wait(job.id); // the API holds each poll until the job ends (up to 25 s); 5 min default timeout
 console.log(done.status, done.output);
 ```
 
