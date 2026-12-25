@@ -1,13 +1,15 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "rendobar",
-  "description": "Process and generate media over one API: FFmpeg jobs, target size compression, captions, composition, and image generation, editing, and upscaling",
-  "version": "1.3.0",
+  "description": "Process and generate media over one API: FFmpeg jobs, target size compression, captions, composition, and image generation, editing, and upscaling. Bundles Rendobar's hosted MCP connector",
+  "version": "1.5.0",
   "author": {
     "name": "Rendobar",
     "url": "https://rendobar.com"
   },
   "homepage": "https://rendobar.com",
+  "privacyPolicyUrl": "https://rendobar.com/privacy/",
+  "termsOfServiceUrl": "https://rendobar.com/terms/",
   "repository": "https://github.com/rendobar/agent-skills",
   "license": "MIT",
   "keywords": [
@@ -18,12 +20,7 @@
     "captions",
     "transcode",
     "compression",
-    "rendobar"
-  ],
-  "mcpServers": {
-    "rendobar": {
-      "type": "http",
-      "url": "https://api.rendobar.com/mcp"
-    }
-  }
+    "rendobar",
+    "mcp"
+  ]
 }

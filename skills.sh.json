@@ -5,6 +5,11 @@
       "title": "Core",
       "description": "The core skill for integrating Rendobar's media processing and AI generation API.",
       "skills": ["rendobar"]
+    },
+    {
+      "title": "MCP",
+      "description": "Running Rendobar jobs in the conversation through the hosted MCP connector.",
+      "skills": ["rendobar-mcp"]
     }
   ]
 }
