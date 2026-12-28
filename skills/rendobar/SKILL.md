@@ -4,7 +4,7 @@ description: "Use this skill when writing code that calls the Rendobar API or @r
 license: MIT
 metadata:
   author: rendobar
-  version: "1.5.0"
+  version: "1.6.0"
   source: https://github.com/rendobar/agent-skills
   homepage: https://rendobar.com
 ---
@@ -104,12 +104,15 @@ right.**
 
 - Use the public sample asset for smoke tests:
   `https://cdn.rendobar.com/assets/examples/sample.mp4` (about 5 seconds, 344 KB).
+- For a threshold test, use `https://cdn.rendobar.com/assets/examples/sample-large.mp4`
+  (10 seconds of 1080p, about 31 MB). It sits above common size caps such as
+  5 MB, so a compress job has to do real work.
 - `ffprobe` is the cheapest way to prove auth, wiring, and output handling. Run
   it first, always.
 - **Proving a threshold needs a source above it.** The sample is 344 KB, so
   "compress to 5 MB" passes on it without doing anything, and a check built that
   way is vacuous. Test with a source that genuinely violates the bound, keeping
-  it short (ten seconds of 1080p is plenty), and assert the input really was over
+  it short (`sample-large.mp4` above is ten seconds of 1080p), and assert the input really was over
   the cap as one of your checks.
 - `dryRun` on `compress.target` reads like a free estimate. It is not: it runs
   real probe encodes and bills close to the full job. Do not sprinkle it in to

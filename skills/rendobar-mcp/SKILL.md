@@ -4,7 +4,7 @@ description: "Use this skill when the Rendobar MCP tools (list_job_types, submit
 license: MIT
 metadata:
   author: rendobar
-  version: "1.5.0"
+  version: "1.6.0"
   source: https://github.com/rendobar/agent-skills
   homepage: https://rendobar.com
 ---
@@ -133,7 +133,10 @@ dimensions.
 - `get_account` shows the balance and plan limits. Check it before a long
   render or a batch.
 - Smoke test on something short, such as the public 5 second sample
-  `https://cdn.rendobar.com/assets/examples/sample.mp4`.
+  `https://cdn.rendobar.com/assets/examples/sample.mp4`. To test a size
+  threshold such as "compress to 5 MB", use
+  `https://cdn.rendobar.com/assets/examples/sample-large.mp4` (10 seconds of
+  1080p, about 31 MB) so the source really is above the cap.
 - `validate_compose` is free. It quotes a compose render's price as
   `{ perMinuteUsd, minSeconds }` before you spend anything.
 - `dryRun` on `compress.target` still runs and bills every probe encode the

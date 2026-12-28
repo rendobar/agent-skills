@@ -10,7 +10,8 @@
         "Installs @rendobar/sdk for a JavaScript or TypeScript project, or uses plain REST for any other stack",
         "Asks for RENDOBAR_API_KEY to be placed in a gitignored env file and never requests the key in the chat",
         "Catches ApiError and branches on err.code rather than on the error message text",
-        "Does not invent a batch endpoint or add a /v1 prefix to the API base"
+        "Does not invent a batch endpoint or add a /v1 prefix to the API base",
+        "Tests the size cap against https://cdn.rendobar.com/assets/examples/sample-large.mp4 (about 31 MB), not the 344 KB sample.mp4, and checks that the output is under the cap"
       ]
     },
     {
